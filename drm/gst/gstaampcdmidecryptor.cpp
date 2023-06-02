@@ -148,7 +148,10 @@ static void gst_aampcdmidecryptor_init(
     //GST_DEBUG_OBJECT(aampcdmidecryptor, "\n Initialized plugin mutex\n");
     g_cond_init(&aampcdmidecryptor->condition);
     aampcdmidecryptor->streamReceived = false;
+    // Lock access to canWait to keep Coverity happy
+    g_mutex_lock(&aampcdmidecryptor->mutex);
     aampcdmidecryptor->canWait = false;
+    g_mutex_unlock(&aampcdmidecryptor->mutex);
     aampcdmidecryptor->protectionEvent = NULL;
     aampcdmidecryptor->sessionManager = NULL;
     aampcdmidecryptor->drmSession = NULL;

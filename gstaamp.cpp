@@ -977,7 +977,6 @@ static void gst_aamp_class_init(GstAampClass * klass)
 	element_class->query = GST_DEBUG_FUNCPTR(gst_aamp_query);
 }
 
-
 /**
  * @brief Invoked by gstreamer core to initialize element.
  * @param[in] aamp gstaamp pointer
@@ -985,10 +984,15 @@ static void gst_aamp_class_init(GstAampClass * klass)
 static void gst_aamp_init(GstAamp * aamp)
 {
 	GST_AAMP_LOG_TIMING("Enter gst_aamp_init");
+	g_mutex_init (&aamp->mutex);
+	g_cond_init (&aamp->state_changed);
 	aamp->location = NULL;
 	aamp->rate = AAMP_NORMAL_PLAY_RATE;
 	aamp->audio_enabled = FALSE;
+	// Lock access to state to keep Coverity happy
+	g_mutex_lock (&aamp->mutex);
 	aamp->state = GST_AAMP_NONE;
+	g_mutex_unlock (&aamp->mutex);
 	aamp->context = new GstAampStreamer(aamp);
 	aamp->player_aamp = new PlayerInstanceAAMP(aamp->context);
 	aamp->sinkpad = gst_pad_new_from_static_template(&gst_aamp_sink_template_hls, "sink");
@@ -1001,8 +1005,6 @@ static void gst_aamp_init(GstAamp * aamp)
 	gst_pad_set_chain_function(aamp->sinkpad, GST_DEBUG_FUNCPTR(gst_aamp_sink_chain));
 	gst_pad_set_event_function(aamp->sinkpad, GST_DEBUG_FUNCPTR(gst_aamp_sink_event));
 	gst_element_add_pad(GST_ELEMENT(aamp), aamp->sinkpad);
-	g_mutex_init (&aamp->mutex);
-	g_cond_init (&aamp->state_changed);
 	aamp->context->Discontinuity(eMEDIATYPE_VIDEO);
 	aamp->context->Discontinuity(eMEDIATYPE_AUDIO);
 }
