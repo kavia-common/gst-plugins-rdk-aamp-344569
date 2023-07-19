@@ -428,6 +428,8 @@ static GstFlowReturn gst_aampcdmidecryptor_transform_ip(
     protectionMeta =
             reinterpret_cast<GstProtectionMeta*>(gst_buffer_get_protection_meta(buffer));
 
+    g_mutex_lock(&aampcdmidecryptor->mutex);
+    mutexLocked = TRUE;
     if (!protectionMeta)
     {
         GST_DEBUG_OBJECT(aampcdmidecryptor,
@@ -435,19 +437,17 @@ static GstFlowReturn gst_aampcdmidecryptor_transform_ip(
 #if defined(AMLOGIC)
         // call decrypt even for clear samples in order to copy it to a secure buffer. If secure buffers are not supported
         // decrypt() call will return without doing anything
-	if (aampcdmidecryptor->drmSession != NULL)
-		errorCode = aampcdmidecryptor->drmSession->decrypt(keyIDBuffer, ivBuffer, buffer, subSampleCount, subsamplesBuffer, aampcdmidecryptor->sinkCaps);
-	else
-	{ /* If drmSession creation failed, then the call will be aborted here */
-		result = GST_FLOW_NOT_SUPPORTED;
-		GST_DEBUG_OBJECT(aampcdmidecryptor, "drmSession is **** NULL ****, returning GST_FLOW_NOT_SUPPORTED");
-	}
+        if (aampcdmidecryptor->drmSession != NULL)
+           errorCode = aampcdmidecryptor->drmSession->decrypt(keyIDBuffer, ivBuffer, buffer, subSampleCount, subsamplesBuffer, aampcdmidecryptor->sinkCaps);
+        else
+        { /* If drmSession creation failed, then the call will be aborted here */
+            result = GST_FLOW_NOT_SUPPORTED;
+            GST_DEBUG_OBJECT(aampcdmidecryptor, "drmSession is **** NULL ****, returning GST_FLOW_NOT_SUPPORTED");
+        }
 #endif
         goto free_resources;
     }
 
-    g_mutex_lock(&aampcdmidecryptor->mutex);
-    mutexLocked = TRUE;
     GST_TRACE_OBJECT(aampcdmidecryptor,
             "Mutex acquired, stream received: %s canWait: %d",
             aampcdmidecryptor->streamReceived ? "yes" : "no", aampcdmidecryptor->canWait);
