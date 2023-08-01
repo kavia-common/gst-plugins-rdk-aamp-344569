@@ -912,6 +912,7 @@ static void gst_aamp_configure(GstAamp * aamp, StreamOutputFormat format, Stream
 	else
 	{
 		GST_WARNING_OBJECT(aamp, "Unsupported videoFormat %d", format);
+		return;
 	}
 
 	caps = GetGstCaps(audioFormat);
@@ -933,6 +934,7 @@ static void gst_aamp_configure(GstAamp * aamp, StreamOutputFormat format, Stream
 	else
 	{
 		GST_WARNING_OBJECT(aamp, "Unsupported audioFormat %d", audioFormat);
+		return;
 	}
 
 	if (caps)
