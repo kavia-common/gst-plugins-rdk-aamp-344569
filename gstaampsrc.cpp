@@ -184,7 +184,6 @@ static GstFlowReturn gst_aampsrc_create(GstBaseSrc *src, guint64 offset, guint s
 		g_cond_wait(&aampsrc->block_push_cond, &aampsrc->mutex);
 		g_mutex_unlock (&aampsrc->mutex);
 		GST_DEBUG_OBJECT(src, "create stub : after wait");
-		ret = GST_FLOW_EOS;
 	}
 	else
 	{
