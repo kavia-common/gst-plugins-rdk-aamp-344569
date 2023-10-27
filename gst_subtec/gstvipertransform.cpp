@@ -369,12 +369,6 @@ static void gst_vipertransform_before_transform (GstBaseTransform * trans,
     return;
   }
 
-  if (ViperContentType::LINEAR_OFFSET == vipertransform->m_content_type)
-  {
-    GST_DEBUG_OBJECT (vipertransform, "Offset finalised at %" G_GINT64_FORMAT, vipertransform->m_linear_begin_offset);
-    return;
-  }
-
   //Parse TTML string from buffer
   std::string ttml;
   {
@@ -417,7 +411,7 @@ static void gst_vipertransform_before_transform (GstBaseTransform * trans,
       //If first cue time does not line up with PTS, this is linear content and needs an offset
       if (std::abs(offset_from_pts_ms) > GST_BUFFER_DURATION(buf) / GST_MSECOND)
       {
-        vipertransform->m_content_type = ViperContentType::LINEAR_OFFSET_PRELIM;
+        vipertransform->m_content_type = ViperContentType::LINEAR_OFFSET;
         if (vipertransform->m_linear_begin_offset == 0 || abs(offset_from_pts_ms) < vipertransform->m_linear_begin_offset)
         {
           vipertransform->m_linear_begin_offset = offset_from_pts_ms;
@@ -433,16 +427,9 @@ static void gst_vipertransform_before_transform (GstBaseTransform * trans,
     //See if we can get the offset a bit closer
     //If the new offset is less, go for that
     //If it's equal to the last, we're probably at the beginning of the segment so stick with this
-    else if (ViperContentType::LINEAR_OFFSET_PRELIM == vipertransform->m_content_type)
+    else if (ViperContentType::LINEAR_OFFSET == vipertransform->m_content_type)
     {
-      if (vipertransform->m_linear_begin_offset == 0 || abs(offset_from_pts_ms) < vipertransform->m_linear_begin_offset)
-      {
-        vipertransform->m_linear_begin_offset = offset_from_pts_ms;
-      }
-      else if (offset_from_pts_ms == vipertransform->m_linear_begin_offset)
-      {
-        vipertransform->m_content_type = ViperContentType::LINEAR_OFFSET;
-      }
+      vipertransform->m_linear_begin_offset = offset_from_pts_ms;
     }
   }
   else
