@@ -1259,11 +1259,21 @@ static GstStateChangeReturn gst_aamp_change_state(GstElement * element, GstState
 	aamp = GST_AAMP(element);
 	GST_DEBUG_OBJECT(aamp, "Enter gst_aamp_change_state");
 
+	// LLAMA-12614: reduced set of events to register
+	constexpr std::array<AAMPEventType, 11> events {AAMP_EVENT_TUNED, AAMP_EVENT_EOS, AAMP_EVENT_PLAYLIST_INDEXED,
+		AAMP_EVENT_PROGRESS, AAMP_EVENT_TIMED_METADATA, AAMP_EVENT_STATE_CHANGED, AAMP_EVENT_SEEKED,
+		AAMP_EVENT_BITRATE_CHANGED, AAMP_EVENT_BUFFERING_CHANGED, AAMP_EVENT_AUDIO_TRACKS_CHANGED,
+		AAMP_EVENT_REPORT_ANOMALY};
+
 	switch (trans)
 	{
 		case GST_STATE_CHANGE_NULL_TO_READY:
 			GST_AAMP_LOG_TIMING("GST_STATE_CHANGE_NULL_TO_READY");
-			aamp->player_aamp->RegisterEvents(aamp->context);
+			for (auto evt : events)
+			{
+				aamp->player_aamp->RegisterEvent(evt, aamp->context);
+			}
+
 			if ( FALSE == gst_aamp_query_uri( aamp) )
 			{
 				return GST_STATE_CHANGE_FAILURE;
