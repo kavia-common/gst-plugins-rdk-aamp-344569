@@ -67,7 +67,7 @@ enum
 #define DEBUG_FUNC()
 #endif
 
-static const gchar *srcMimeTypes[] = { "video/x-h264", "video/x-h264(memory:SecMem)", "audio/mpeg", "video/x-h265", "video/x-h265(memory:SecMem)", "audio/x-eac3", "audio/x-gst-fourcc-ec_3", "audio/x-ac3", nullptr };
+static const gchar *srcMimeTypes[] = { "video/x-h264", "video/x-h264(memory:SecMem)", "audio/mpeg", "video/x-h265", "video/x-h265(memory:SecMem)", "audio/x-eac3", "audio/x-gst-fourcc-ec_3", "audio/x-ac3","audio/x-opus", nullptr };
 
 /* prototypes */
 static void gst_aampcdmidecryptor_dispose(GObject*);
@@ -1243,6 +1243,10 @@ static gboolean gst_aampcdmidecryptor_sink_event(GstBaseTransform * trans,
                     "original-media-type");
 
             if (!g_strcmp0(capsinfo, "audio/mpeg"))
+            {
+                aampcdmidecryptor->streamtype = eMEDIATYPE_AUDIO;
+            }
+            else if (!g_strcmp0(capsinfo, "audio/x-opus"))
             {
                 aampcdmidecryptor->streamtype = eMEDIATYPE_AUDIO;
             }
