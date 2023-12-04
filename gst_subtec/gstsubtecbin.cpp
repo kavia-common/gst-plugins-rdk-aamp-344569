@@ -233,6 +233,7 @@ type_found (GstElement * typefind, guint probability,
   g_object_set(G_OBJECT(subtecbin->sink), "no-eos", subtecbin->no_eos, NULL);
   g_object_set(G_OBJECT(subtecbin->sink), "async", subtecbin->async, NULL);
   g_object_set(G_OBJECT(subtecbin->sink), "sync", subtecbin->sync, NULL);
+  g_object_set(G_OBJECT(subtecbin->sink), "pts-offset", subtecbin->pts_offset, NULL);
 
   GstElementFactory *ttml_transform_factory = NULL;
   GList *sub_parser_factories =  gst_element_factory_list_filter (gst_element_factory_list_get_elements(GST_ELEMENT_FACTORY_TYPE_MEDIA_SUBTITLE, 
