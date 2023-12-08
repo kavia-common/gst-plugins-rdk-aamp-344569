@@ -489,6 +489,7 @@ static gboolean
 gst_subtecsink_event (GstBaseSink * sink, GstEvent * event)
 {
   GstSubtecSink *subtecsink = GST_SUBTECSINK (sink);
+  gboolean res = TRUE;
   GST_TRACE_OBJECT(subtecsink, "%s eventType %s", __func__, gst_event_type_get_name(GST_EVENT_TYPE(event)));
 
   switch(GST_EVENT_TYPE(event))
@@ -507,7 +508,7 @@ gst_subtecsink_event (GstBaseSink * sink, GstEvent * event)
       const GstSegment *segment;
       gst_event_parse_segment(event, &segment);
       subtecsink->m_segmentstart = segment->start;
-      GST_DEBUG_OBJECT(subtecsink, "segment %" GST_SEGMENT_FORMAT, segment);
+      GST_DEBUG_OBJECT(subtecsink, "segment.start: %" G_GUINT64_FORMAT, segment->start);
     }
       break;
     case GST_EVENT_EOS:
@@ -522,11 +523,33 @@ gst_subtecsink_event (GstBaseSink * sink, GstEvent * event)
         GST_DEBUG_OBJECT(subtecsink, "Received EOS");
       }
       break;
+    case GST_EVENT_CUSTOM_DOWNSTREAM:
+    {
+      const GstStructure *structure = gst_event_get_structure(event);
+      if (gst_structure_has_name(structure, "sub_clock_sync"))
+      {
+        GstClockTime pts = g_value_get_uint64(gst_structure_get_value(structure, "current-pts"));
+        auto timestampMs = get_timestamp_ms(sink, pts, subtecsink->m_pts_offset);
+        GST_DEBUG_OBJECT(subtecsink,
+                        "%s generating timestamp %u",
+                        __func__,
+                        static_cast<std::uint32_t>(timestampMs));
+        subtecsink->m_channel->SendTimestampPacket((timestampMs));
+      }
+      gst_event_unref(event);
+      res = TRUE;
+      goto drop;
+    }
+    break;
+    default:
+    break;
   }
 
   GST_DEBUG_OBJECT (subtecsink, "event");
 
-  return GST_BASE_SINK_CLASS(G_OBJECT_CLASS (gst_subtecsink_parent_class))->event(sink, event);
+  res = GST_BASE_SINK_CLASS(G_OBJECT_CLASS (gst_subtecsink_parent_class))->event(sink, event);
+drop:
+  return res;
 }
 
 static GstFlowReturn
