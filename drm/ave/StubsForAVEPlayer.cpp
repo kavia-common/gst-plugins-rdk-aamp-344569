@@ -81,6 +81,7 @@ void JSObjectDeleteProperty(){ }
 void JSValueCreateJSONString(){ }
 void JSObjectGetArrayBufferBytesPtr(){}
 void JSObjectGetArrayBufferByteLength(){}
+void JSEvaluateScript(){}
 }
 #endif
 #ifndef REALTEKCE
