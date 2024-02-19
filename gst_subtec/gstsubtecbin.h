@@ -52,7 +52,6 @@ struct _GstSubtecBin
   bool        sync = true;
   std::string subtec_socket{};
   guint64     pts_offset{0};
-  gint        font_size;
 };
 
 struct _GstSubtecBinClass
