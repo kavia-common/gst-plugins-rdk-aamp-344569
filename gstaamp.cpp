@@ -334,7 +334,7 @@ private:
 	 * @param[in] fDuration duration of buffer (in sec)
 	 * @param[in] copy to map or transfer the buffer
 	 */
-	bool SendHelper(MediaType mediaType, const void *ptr, size_t len, double fpts, double fdts, double fDuration, bool copy)
+	bool SendHelper(AampMediaType mediaType, const void *ptr, size_t len, double fpts, double fdts, double fDuration, bool copy)
 	{
 		const char* mediaTypeStr = (mediaType == eMEDIATYPE_AUDIO) ? "AUDIO" : "VIDEO";
 		media_stream* stream = &aamp->stream[mediaType];
@@ -557,7 +557,7 @@ public:
 	 * @param[in] fDuration duration of buffer (in sec)
 	 * @note Caller owns ptr, may free on return
 	 */
-	bool SendCopy(MediaType mediaType, const void *ptr, size_t len0, double fpts, double fdts, double fDuration)
+	bool SendCopy(AampMediaType mediaType, const void *ptr, size_t len0, double fpts, double fdts, double fDuration)
 	{
 		return SendHelper(mediaType, ptr, len0, fpts, fdts, fDuration, true /*copy*/);
 	}
@@ -572,7 +572,7 @@ public:
 	 * @param[in] initFragment flag to indicate init header
 	 * @note Ownership of pBuffer is transferred
 	 */
-	bool SendTransfer(MediaType mediaType, void *ptr, size_t len, double fpts, double fdts, double fDuration, bool initFragment = false, bool discontinuity = false)
+	bool SendTransfer(AampMediaType mediaType, void *ptr, size_t len, double fpts, double fdts, double fDuration, bool initFragment = false, bool discontinuity = false)
 	{
 		return SendHelper(mediaType, ptr, len, fpts, fdts, fDuration, false /*transfer*/);
 	}
@@ -594,7 +594,7 @@ public:
 	 * @brief Handles stream specific EOS notification from aamp core
 	 * @param[in] type Media type of the stream
 	 */
-	void EndOfStreamReached(MediaType type)
+	void EndOfStreamReached(AampMediaType type)
 	{
 		GST_WARNING_OBJECT(aamp, "MediaType %d", (int)type);
 		media_stream* stream = &aamp->stream[type];
@@ -610,7 +610,7 @@ public:
 	 * @param[in] mediaType type of stream
 	 * @retval always false
 	 */
-	bool Discontinuity(MediaType mediaType)
+	bool Discontinuity(AampMediaType mediaType)
 	{
 		GST_INFO_OBJECT(aamp, "Enter Discontinuity, mediaType = %d", mediaType);
 		aamp->stream[mediaType].resetPosition = TRUE;
