@@ -1292,7 +1292,7 @@ static gboolean gst_aampcdmidecryptor_sink_event(GstBaseTransform * trans,
         g_mutex_lock(&aampcdmidecryptor->mutex);
         GST_DEBUG_OBJECT(aampcdmidecryptor, "\n acquired lock for mutex\n");
         aampcdmidecryptor->sessionManager = aampcdmidecryptor->aamp->mDRMSessionManager;
-        DrmMetaDataEventPtr e = std::make_shared<DrmMetaDataEvent>(AAMP_TUNE_FAILURE_UNKNOWN, "", 0, 0, false);
+        DrmMetaDataEventPtr e = std::make_shared<DrmMetaDataEvent>(AAMP_TUNE_FAILURE_UNKNOWN, "", 0, 0, false, std::string{});
         if (aampcdmidecryptor->aamp->mIsWVKIDWorkaround){
             aampcdmidecryptor->drmSession =
                 aampcdmidecryptor->sessionManager->createDrmSession(
