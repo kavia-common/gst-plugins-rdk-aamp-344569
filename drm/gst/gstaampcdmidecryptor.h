@@ -52,7 +52,7 @@ struct _GstAampCDMIDecryptor
     gboolean                        streamReceived;
     gboolean                        canWait;
     gboolean                        firstsegprocessed;
-    MediaType                       streamtype;
+    AampMediaType                   streamtype;
 
     GMutex                          mutex;
     GCond                           condition;
