@@ -332,7 +332,7 @@ gst_subtecsink_set_property (GObject * object, guint property_id,
       }
       else
       {
-	      GST_ERROR_OBJECT(subtecsink, "%s attribute value NULL");
+	      GST_ERROR_OBJECT(subtecsink, "%s attribute value NULL", __func__);
       }
     }
       break;

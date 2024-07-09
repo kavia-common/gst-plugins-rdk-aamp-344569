@@ -21,6 +21,8 @@
 
 #include <gst/base/gstbasesink.h>
 #include <string>
+#include <cstdint>
+#include <array>
 #include "SubtecChannel.hpp"
 
 G_BEGIN_DECLS
