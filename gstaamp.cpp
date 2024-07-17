@@ -57,7 +57,7 @@ GST_DEBUG_CATEGORY_STATIC (gst_aamp_debug_category);
  * due to all the packets get added in the queue without any max threshold value.
  *
  * Temporary Fix
- * 
+ *
  * Increasing the size of queue from 30 to 100.
  */
 #define MAX_NUM_BUFFERS_IN_QUEUE 100
@@ -649,7 +649,7 @@ public:
 		aamp->seekFlush = TRUE;
 	}
 
-	unsigned long getCCDecoderHandle(void)
+	unsigned long getCCDecoderHandle(void) override
 	{
 		GST_DEBUG_OBJECT(aamp, "Enter getCCDecoderHandle");
 		GstStructure *structure;
@@ -769,7 +769,7 @@ static gboolean gst_report_video_decode_handle(gpointer user_data)
 {
 	GstAamp *aamp = (GstAamp *) user_data;
 	GST_DEBUG_OBJECT(aamp, "Enter gst_report_video_decode_handle");
-	aamp->player_aamp->aamp->NotifyFirstFrameReceived();
+	aamp->player_aamp->aamp->NotifyFirstFrameReceived(aamp->context->getCCDecoderHandle());
 	aamp->decoder_idle_id = 0;
 	return G_SOURCE_REMOVE;
 }
