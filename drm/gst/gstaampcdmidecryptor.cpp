@@ -445,7 +445,7 @@ static GstFlowReturn gst_aampcdmidecryptor_transform_ip(
         else
         { /* If drmSession creation failed, then the call will be aborted here */
             result = GST_FLOW_NOT_SUPPORTED;
-            GST_DEBUG_OBJECT(aampcdmidecryptor, "drmSession is **** NULL ****, returning GST_FLOW_NOT_SUPPORTED");
+            GST_ERROR_OBJECT(aampcdmidecryptor, "drmSession is **** NULL ****, returning GST_FLOW_NOT_SUPPORTED");
         }
 #endif
         goto free_resources;
@@ -473,7 +473,7 @@ static GstFlowReturn gst_aampcdmidecryptor_transform_ip(
 
     if (!aampcdmidecryptor->streamReceived)
     {
-        GST_DEBUG_OBJECT(aampcdmidecryptor,
+        GST_ERROR_OBJECT(aampcdmidecryptor,
                 "Condition signaled from state change transition. Aborting.");
         result = GST_FLOW_NOT_SUPPORTED;
         goto free_resources;
@@ -482,7 +482,7 @@ static GstFlowReturn gst_aampcdmidecryptor_transform_ip(
     /* If drmSession creation failed, then the call will be aborted here */
     if (aampcdmidecryptor->drmSession == NULL)
     {
-        GST_DEBUG_OBJECT(aampcdmidecryptor, "drmSession is invalid **** NULL ****. Aborting.");
+        GST_ERROR_OBJECT(aampcdmidecryptor, "drmSession is invalid **** NULL ****. Aborting.");
         result = GST_FLOW_NOT_SUPPORTED;
         goto free_resources;
     }
@@ -803,7 +803,7 @@ static GstFlowReturn gst_aampcdmidecryptor_transform_ip(
 
 	    if (!aampcdmidecryptor->streamReceived)
 	    {
-	        GST_DEBUG_OBJECT(aampcdmidecryptor,
+	        GST_ERROR_OBJECT(aampcdmidecryptor,
 	                "Condition signaled from state change transition. Aborting.");
 	        result = GST_FLOW_NOT_SUPPORTED;
 	        goto free_resources;
@@ -812,7 +812,7 @@ static GstFlowReturn gst_aampcdmidecryptor_transform_ip(
     /* If drmSession creation failed, then the call will be aborted here */
     if (aampcdmidecryptor->drmSession == NULL)
     {
-        GST_DEBUG_OBJECT(aampcdmidecryptor, "drmSession is invalid **** NULL ****. Aborting.");
+        GST_ERROR_OBJECT(aampcdmidecryptor, "drmSession is invalid **** NULL ****. Aborting.");
         result = GST_FLOW_NOT_SUPPORTED;
         goto free_resources;
     }
@@ -932,7 +932,7 @@ static GstFlowReturn gst_aampcdmidecryptor_transform_ip(
 	                    || !gst_byte_reader_get_uint32_be(reader, &nBytesEncrypted))
 	            {
 	                result = GST_FLOW_NOT_SUPPORTED;
-	                GST_INFO_OBJECT(aampcdmidecryptor, "unsupported");
+	                GST_ERROR_OBJECT(aampcdmidecryptor, "unsupported");
 	                goto free_resources;
 	            }
 	            // Skip the clear byte range from source buffer.
@@ -1078,7 +1078,7 @@ static GstFlowReturn gst_aampcdmidecryptor_transform_ip(
 	                    || !gst_byte_reader_get_uint32_be(reader, &nBytesEncrypted))
 	            {
 	                result = GST_FLOW_NOT_SUPPORTED;
-	                GST_INFO_OBJECT(aampcdmidecryptor, "unsupported");
+	                GST_ERROR_OBJECT(aampcdmidecryptor, "unsupported");
 	                goto free_resources;
 	            }
 	            // Skip the clear byte range from target buffer.
